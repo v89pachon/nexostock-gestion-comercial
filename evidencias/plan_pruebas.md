@@ -25,6 +25,6 @@
 
 **Resultado observado:** después de volver a cargar la aplicación, el producto `PRUEBA2026` permaneció en el listado con el precio de `$15.000` y stock de `10` unidades. El usuario confirmó que la captura adjunta corresponde al estado posterior a la actualización.
 
-**Conclusión:** la prueba P14 se considera aprobada en el navegador local utilizado para la demostración. La captura se conserva en el paquete de evidencias como `08_persistencia_despues_de_recarga.png`.
+**Conclusión:** la prueba P14 se considera aprobada en el navegador local utilizado para la demostración. La captura se conserva en el paquete de entrega como `evidencias/08_persistencia_despues_de_recarga.png`.
 
 > Nota de alcance: las pruebas automatizadas P01–P13 se ejecutaron en un navegador aislado con almacenamiento temporal de instrumentación; P14 se verificó aparte en el navegador local del usuario, con la recarga de la página.
