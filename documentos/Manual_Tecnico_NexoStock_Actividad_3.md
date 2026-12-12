@@ -117,7 +117,7 @@ class StorageService {
 
 ### 5.3 Registro de ventas y control de inventario
 
-La operación valida todas las líneas antes de modificar existencias. De esta forma, si un producto no tiene unidades suficientes, la venta se rechaza sin descontar parcialmente el inventario.
+La operación consolida las líneas que corresponden al mismo producto y valida la cantidad total requerida antes de modificar existencias. Así se evita que varias líneas individualmente válidas superen en conjunto el stock disponible.
 
 ```javascript
 registerSale(customerId, items, orderId = null) {
@@ -126,17 +126,22 @@ registerSale(customerId, items, orderId = null) {
   }
 
   const lines = this.buildLines(items);
-
+  const quantities = new Map();
   for (const line of lines) {
-    const product = this.product(line.productId);
-    if (product.stock < line.quantity) {
-      throw new Error("Stock insuficiente para " + product.name);
+    quantities.set(line.productId,
+      (quantities.get(line.productId) || 0) + line.quantity);
+  }
+
+  for (const [productId, quantity] of quantities) {
+    const product = this.product(productId);
+    if (product.stock < quantity) {
+      throw new Error("Stock insuficiente para " + product.name +
+        ". Disponible: " + product.stock + ".");
     }
   }
 
-  // Solo después de validar todas las líneas se descuenta el stock.
-  for (const line of lines) {
-    this.product(line.productId).stock -= line.quantity;
+  for (const [productId, quantity] of quantities) {
+    this.product(productId).stock -= quantity;
   }
 
   const sale = new Sale({
@@ -147,9 +152,24 @@ registerSale(customerId, items, orderId = null) {
   });
 
   this.state.sales.unshift(sale);
+  if (orderId) {
+    const order = this.state.orders.find(o => o.id === orderId);
+    if (order) order.status = "Vendido";
+  }
   this.persist();
   return sale;
 }
+```
+
+### 5.3.1 Actualización segura de clientes
+
+La actualización valida una nueva instancia de cliente antes de sustituir el registro existente, para evitar cambios parciales cuando la información no cumple las reglas.
+
+```javascript
+const updated = new Customer({...this.state.customers[index], ...data, id});
+updated.validate();
+this.state.customers[index] = updated;
+this.persist();
 ```
 
 ### 5.4 Reglas de pedidos
