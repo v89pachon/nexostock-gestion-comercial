@@ -1,26 +1,32 @@
 # Plan de pruebas manuales — NexoStock
 
-**Nota:** registrar el resultado real y adjuntar captura después de ejecutar cada caso. Todos los estados inician como Pendiente.
+**Ejecución automatizada de referencia:** 12 de diciembre de 2026.  
+**Entorno:** Chromium automatizado, resolución 1440 × 1000.  
+**Origen:** ZIP del repositorio adjuntado por el usuario.
 
-| ID | Caso | Procedimiento | Resultado esperado | Estado |
-|---|---|---|---|---|
-| P01 | Inicio | Abrir app/index.html | Se visualiza el panel y los indicadores | Pendiente |
-| P02 | SKU duplicado | Crear un producto con SKU ya registrado | El sistema rechaza el registro | Pendiente |
-| P03 | Precio inválido | Crear producto con precio cero | El sistema rechaza el registro | Pendiente |
-| P04 | Existencias negativas | Intentar guardar stock negativo | El sistema rechaza el registro | Pendiente |
-| P05 | Búsqueda | Buscar producto por nombre/SKU y cliente por nombre | Se filtran los registros | Pendiente |
-| P06 | Pedido | Crear pedido | Queda Pendiente y no descuenta stock | Pendiente |
-| P07 | Confirmación | Confirmar pedido | Cambia estado, sin reservar stock | Pendiente |
-| P08 | Venta válida | Registrar venta con stock suficiente | Se descuenta la cantidad exacta | Pendiente |
-| P09 | Venta sin stock | Intentar vender más unidades que las disponibles | Se rechaza y el inventario no cambia | Pendiente |
-| P10 | Alerta | Dejar stock igual o inferior al mínimo | El producto aparece en alertas | Pendiente |
-| P11 | Ajuste | Aumentar y disminuir existencias | Actualiza el stock y no permite negativos | Pendiente |
-| P12 | Cancelación | Cancelar pedido | Cambia a Cancelado y no modifica stock | Pendiente |
-| P13 | Exportación | Descargar CSV y JSON | Se descargan archivos con datos actuales | Pendiente |
-| P14 | Persistencia | Modificar un registro y recargar el navegador | Los cambios permanecen en el mismo navegador | Pendiente |
+> Alcance: se probaron los módulos y reglas de negocio del código incluido en el ZIP. Por restricciones del entorno se sustituyó el adaptador `localStorage` por almacenamiento temporal de prueba. Por tanto, P14 no está certificada. Las capturas y el informe están en el paquete de evidencias generado en esta conversación; deben añadirse al repositorio como archivos binarios desde GitHub si se desea conservarlos allí.
+
+| ID | Caso | Resultado | Observación |
+|---|---|---|---|
+| P01 | Inicio | Aprobada | Panel e indicadores visibles. |
+| P02 | SKU duplicado | Aprobada | Rechaza SKU repetido. |
+| P03 | Precio inválido | Aprobada | Rechaza precio cero. |
+| P04 | Existencias negativas | Aprobada | Rechaza existencias negativas. |
+| P05 | Búsqueda | Aprobada | Filtra productos y clientes. |
+| P06 | Pedido | Aprobada | Crea pedido sin descontar stock. |
+| P07 | Confirmación | Aprobada | Actualiza estado sin reservar stock. |
+| P08 | Venta válida | Aprobada | Descuenta cantidad exacta. |
+| P09 | Venta sin stock | Aprobada | Rechaza venta y conserva inventario. |
+| P10 | Alerta | Aprobada | Detecta stock igual o inferior al mínimo. |
+| P11 | Ajuste | Aprobada | Permite entrada y evita negativos. |
+| P12 | Cancelación | Aprobada | Cambia estado sin modificar stock. |
+| P13 | Exportación | Aprobada | Descarga CSV y JSON desde la interfaz. |
+| P14 | Persistencia tras recarga | Pendiente de validación local | El almacenamiento real del navegador no pudo certificarse en el entorno aislado. |
 
 ## Registro de ejecución
 
 | Fecha | Responsable | Navegador/versión | Pruebas ejecutadas | Evidencia |
 |---|---|---|---|---|
-| Por completar | Por completar | Por completar | Por completar | Por adjuntar |
+| 12/12/2026 | Ejecución automatizada | Chromium (entorno aislado) | P01–P13; P14 pendiente | Informe y capturas generados; P14 requiere repetición local. |
+
+**Importante:** no declarar el plan completo hasta ejecutar P14 en Chrome o Edge local y adjuntar esa evidencia.
