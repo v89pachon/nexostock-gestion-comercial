@@ -20,6 +20,12 @@
 - Usuarios/roles de demostración.
 - Datos de ejemplo para probar la aplicación.
 
+## Implementación orientada a objetos — Actividad 3
+
+La aplicación implementa clases ES6+ en `app/app.js`: `Product`, `Customer`, `Order`, `Sale`, `StorageService`, `NexoStock` y `NexoStockUI`. La lógica valida SKU, precios y existencias; administra pedidos y ventas; evita ventas con stock insuficiente; genera alertas y exporta CSV/JSON.
+
+El manual técnico editable de la implementación está en `documentos/Manual_Tecnico_NexoStock_Actividad_3.md`. Debe exportarse a PDF para la entrega académica en ese formato.
+
 ## Cómo ejecutar
 1. Descarga o clona el repositorio.
 2. Abre la carpeta `app`.
