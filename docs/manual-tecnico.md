@@ -84,33 +84,50 @@ No requiere instalación de paquetes. La persistencia utiliza localStorage del n
 
 ### 9.1 Validación del producto
 
+El método comprueba los campos obligatorios, la unicidad del SKU, el precio positivo y la integridad de las existencias.
+
 ```javascript
-validate(products = []) {
-  if (!this.sku || !this.name) {
-    throw new Error("El SKU y el nombre son obligatorios.");
-  }
-  if (products.some(p => p.sku === this.sku && p.id !== this.id)) {
-    throw new Error("El SKU ya está registrado.");
-  }
-  if (this.price <= 0) {
-    throw new Error("El precio debe ser mayor que cero.");
+validate(products=[]) {
+  if(!this.sku||!this.name) throw new Error("El SKU y el nombre son obligatorios.");
+  if(products.some(p=>p.sku===this.sku&&p.id!==this.id)) throw new Error("El SKU ya está registrado.");
+  if(!Number.isFinite(this.price)||this.price<=0) throw new Error("El precio debe ser mayor que cero.");
+  if(!Number.isInteger(this.stock)||this.stock<0||!Number.isInteger(this.minimum)||this.minimum<0) {
+    throw new Error("Las existencias y el mínimo deben ser enteros no negativos.");
   }
 }
 ```
 
 ### 9.2 Validación previa a la venta
 
+Antes de modificar el inventario, las cantidades de las líneas que pertenecen al mismo producto se consolidan y se valida el total requerido. Esto impide que dos líneas repetidas, individualmente válidas, excedan en conjunto las existencias.
+
 ```javascript
+const quantities = new Map();
 for (const line of lines) {
-  const product = this.product(line.productId);
-  if (product.stock < line.quantity) {
-    throw new Error("Stock insuficiente para " + product.name);
+  quantities.set(line.productId,
+    (quantities.get(line.productId) || 0) + line.quantity);
+}
+for (const [productId, quantity] of quantities) {
+  const product = this.product(productId);
+  if (product.stock < quantity) {
+    throw new Error("Stock insuficiente para " + product.name +
+      ". Disponible: " + product.stock + ".");
   }
 }
-// Solo después de validar todas las líneas se descuenta el stock.
-for (const line of lines) {
-  this.product(line.productId).stock -= line.quantity;
+for (const [productId, quantity] of quantities) {
+  this.product(productId).stock -= quantity;
 }
+```
+
+### 9.2.1 Actualización segura de clientes
+
+La edición crea y valida una nueva instancia antes de reemplazar el registro. Si el nombre no es válido, los datos originales no se modifican.
+
+```javascript
+const updated = new Customer({...this.state.customers[index], ...data, id});
+updated.validate();
+this.state.customers[index] = updated;
+this.persist();
 ```
 
 ### 9.3 Persistencia local
