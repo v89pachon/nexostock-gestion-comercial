@@ -31,7 +31,7 @@ Las pruebas P01 a P13 se ejecutaron sobre la aplicación incluida en el ZIP del 
 
 **Resultado observado:** una vez finalizada la recarga, el producto `PRUEBA2026` continuó apareciendo en la tabla de productos. Se conservaron el nombre, la categoría, el precio de `$15.000` y las 10 unidades de stock. El usuario confirmó que la captura adjunta fue tomada después de actualizar la página.
 
-**Conclusión:** P14 se registra como **APROBADA**. La evidencia visual posterior a la recarga está identificada como `08_persistencia_despues_de_recarga.png`.
+**Conclusión:** P14 se registra como **APROBADA**. La evidencia visual posterior a la recarga está identificada como `evidencias/08_persistencia_despues_de_recarga.png` dentro del paquete de entrega.
 
 ## Conclusión general
 
