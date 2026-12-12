@@ -39,3 +39,20 @@ Abre `http://localhost:3000`. Fuera del entorno Figma Make puede ser necesario c
 
 ## Seguridad y alcance
 Ninguna de las versiones debe considerarse lista para producción sin pruebas completas, revisión de privacidad, controles de acceso, copias de seguridad y configuración de infraestructura. No introducir credenciales ni datos reales en las demostraciones.
+
+
+## Entrega de implementación orientada a objetos
+
+La versión principal de esta actividad es la aplicación HTML5, CSS3 y JavaScript ES6+ ubicada en `app/`. El archivo `app/app.js` contiene las clases `Product`, `Customer`, `Order`, `Sale`, `StorageService`, `NexoStock` y `NexoStockUI`.
+
+Se reforzaron dos reglas de negocio:
+- La actualización de clientes valida una copia antes de sustituir el registro, evitando cambios parciales si los datos son inválidos.
+- El registro de ventas consolida las cantidades repetidas por producto y valida el total requerido antes de descontar existencias.
+
+La prueba de regresión se ejecuta con:
+
+```bash
+node evidencias/regresion_validaciones.js
+```
+
+El documento académico con el manual técnico y el código numerado forma parte del paquete de entrega descargable que acompaña este repositorio. La exportación Figma Make se conserva como implementación complementaria independiente; sus tecnologías y pruebas no se deben mezclar con las de la aplicación JavaScript.
