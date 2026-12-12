@@ -1,14 +1,10 @@
-# Informe de pruebas automatizadas — NexoStock
+# Informe de pruebas — NexoStock
 
-**Fecha:** 12 de diciembre de 2026  
-**Entorno:** Chromium automatizado, resolución 1440 × 1000.  
-**Fuente revisada:** ZIP del repositorio adjuntado en esta conversación.
+**Fecha:** 12 de diciembre de 2026.
 
-## Alcance
+## Resumen de resultados
 
-Se ejecutó la aplicación incluida en el ZIP, con HTML, CSS y JavaScript originales. Para poder renderizarla en el entorno aislado se sustituyó únicamente el adaptador `localStorage` por almacenamiento temporal de prueba. Por ello, las capturas corresponden a la interfaz real y los casos de negocio ejecutados, pero la persistencia después de recargar no queda certificada.
-
-## Resultados
+Las pruebas P01 a P13 se ejecutaron sobre la aplicación incluida en el ZIP del proyecto, utilizando Chromium automatizado. Por restricciones del entorno, para esos casos se sustituyó el adaptador `localStorage` por almacenamiento temporal de prueba. P14 se verificó posteriormente en el navegador local del usuario.
 
 | ID | Caso | Resultado |
 |---|---|---|
@@ -25,10 +21,18 @@ Se ejecutó la aplicación incluida en el ZIP, con HTML, CSS y JavaScript origin
 | P11 | Ajustes de existencias y control de negativos | Aprobada |
 | P12 | Cancelación de pedido | Aprobada |
 | P13 | Exportar CSV y JSON | Aprobada |
-| P14 | Persistencia después de recargar | Pendiente de validación local |
+| P14 | Persistencia después de recargar | Aprobada |
 
-La aplicación no produjo excepciones JavaScript durante los casos ejecutados.
+## Explicación de la prueba P14 — Persistencia después de recargar
 
-## Conclusión
+**Objetivo:** comprobar que un producto creado permanece guardado al actualizar la página, en lugar de desaparecer al volver a cargar la aplicación.
 
-Se aprobaron P01 a P13 en el entorno de prueba descrito. P14 debe repetirse en Chrome o Edge local con almacenamiento real del navegador antes de afirmar que todas las pruebas están completas. Los datos utilizados son demostrativos y no representan registros reales.
+**Procedimiento:** se abrió el módulo **Productos** y se creó un producto de prueba con estos datos: SKU `PRUEBA2026`, nombre `producto de validacion`, categoría `prueba`, precio `$15.000` y existencias `10`. A continuación, se presionó `F5` para actualizar la página.
+
+**Resultado observado:** una vez finalizada la recarga, el producto `PRUEBA2026` continuó apareciendo en la tabla de productos. Se conservaron el nombre, la categoría, el precio de `$15.000` y las 10 unidades de stock. El usuario confirmó que la captura adjunta fue tomada después de actualizar la página.
+
+**Conclusión:** P14 se registra como **APROBADA**. La evidencia visual posterior a la recarga está identificada como `08_persistencia_despues_de_recarga.png`.
+
+## Conclusión general
+
+Con la verificación local de P14 se completan los 14 casos del plan. P01–P13 corresponden a las pruebas funcionales ejecutadas en Chromium automatizado; P14 corresponde a la comprobación manual de persistencia después de actualizar la página en el navegador local. No se deben confundir los dos entornos de ejecución.
