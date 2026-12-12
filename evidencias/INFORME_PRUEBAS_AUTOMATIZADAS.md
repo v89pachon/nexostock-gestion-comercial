@@ -4,7 +4,7 @@
 
 ## Resumen de resultados
 
-Las pruebas P01 a P13 se ejecutaron sobre la aplicación incluida en el ZIP del proyecto, utilizando Chromium automatizado. Por restricciones del entorno, para esos casos se sustituyó el adaptador `localStorage` por almacenamiento temporal de prueba. P14 se verificó posteriormente en el navegador local del usuario.
+Este informe conserva el registro previo de ejecución de P01 a P13 en Chromium automatizado, con almacenamiento temporal de prueba en sustitución de `localStorage`. En la actualización del repositorio se volvieron a ejecutar únicamente las comprobaciones de sintaxis de `app/app.js` y las tres pruebas automatizadas incluidas en `evidencias/regresion_validaciones.js`; no se repitió la batería completa P01–P13.
 
 | ID | Caso | Resultado |
 |---|---|---|
@@ -31,8 +31,8 @@ Las pruebas P01 a P13 se ejecutaron sobre la aplicación incluida en el ZIP del 
 
 **Resultado observado:** una vez finalizada la recarga, el producto `PRUEBA2026` continuó apareciendo en la tabla de productos. Se conservaron el nombre, la categoría, el precio de `$15.000` y las 10 unidades de stock. El usuario confirmó que la captura adjunta fue tomada después de actualizar la página.
 
-**Conclusión:** P14 se registra como **APROBADA**. La evidencia visual posterior a la recarga está identificada como `evidencias/08_persistencia_despues_de_recarga.png` dentro del paquete de entrega.
+**Conclusión registrada:** P14 figura como **APROBADA** según la verificación manual informada previamente. Sin embargo, el archivo de imagen `evidencias/08_persistencia_despues_de_recarga.png` no está incluido en el contenido actual del repositorio. Por tanto, esta publicación no adjunta evidencia visual para P14; debe incorporarse la captura original si se requiere que el repositorio contenga esa evidencia.
 
 ## Conclusión general
 
-Con la verificación local de P14 se completan los 14 casos del plan. P01–P13 corresponden a las pruebas funcionales ejecutadas en Chromium automatizado; P14 corresponde a la comprobación manual de persistencia después de actualizar la página en el navegador local. No se deben confundir los dos entornos de ejecución.
+El registro previo presenta los 14 casos como aprobados. En esta actualización solo se verificaron nuevamente la sintaxis de la aplicación y las tres pruebas de regresión específicas. La evidencia visual de P14 no está incorporada en el repositorio y la batería completa P01–P13 no se repitió durante esta publicación.
