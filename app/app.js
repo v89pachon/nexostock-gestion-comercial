@@ -70,7 +70,16 @@ class NexoStock {
   adjustStock(id,quantity){const p=this.product(id);if(!p)throw new Error("Producto no encontrado.");const next=p.stock+Number(quantity);if(!Number.isInteger(next)||next<0)throw new Error("El inventario no puede quedar negativo.");p.stock=next;this.persist();}
   deactivateProduct(id){const p=this.product(id);if(p){p.active=false;this.persist();}}
   addCustomer(data){const c=new Customer(data);c.validate();this.state.customers.push(c);this.persist();return c;}
-  updateCustomer(id,data){const c=this.state.customers.find(x=>x.id===id);if(!c)throw new Error("Cliente no encontrado.");Object.assign(c,data);c.validate();this.persist();}
+  updateCustomer(id,data){
+    const index=this.state.customers.findIndex(x=>x.id===id);
+    if(index<0)throw new Error("Cliente no encontrado.");
+    // Validar una copia antes de reemplazar el registro evita cambios parciales.
+    const updated=new Customer({...this.state.customers[index],...data,id});
+    updated.validate();
+    this.state.customers[index]=updated;
+    this.persist();
+    return updated;
+  }
   deleteCustomer(id){if(this.state.orders.some(o=>o.customerId===id)||this.state.sales.some(s=>s.customerId===id))throw new Error("No se puede eliminar un cliente con pedidos o ventas asociados.");this.state.customers=this.state.customers.filter(c=>c.id!==id);this.persist();}
   createOrder(customerId,items){const customer=this.state.customers.find(c=>c.id===customerId);if(!customer)throw new Error("Seleccione un cliente.");const lines=this.buildLines(items);const order=new Order({customerId,items:lines,total:lines.reduce((n,i)=>n+i.subtotal,0)});this.state.orders.unshift(order);this.persist();return order;}
   updateOrderStatus(id,status){const order=this.state.orders.find(o=>o.id===id);if(!order)throw new Error("Pedido no encontrado.");if(!["Confirmado","Cancelado"].includes(status))throw new Error("Estado no válido.");if(order.status==="Cancelado")throw new Error("El pedido ya está cancelado.");order.status=status;this.persist();}
@@ -78,9 +87,17 @@ class NexoStock {
   registerSale(customerId,items,orderId=null){
     if(!this.state.customers.some(c=>c.id===customerId))throw new Error("Seleccione un cliente.");
     const lines=this.buildLines(items);
-    for(const line of lines){const p=this.product(line.productId);if(p.stock<line.quantity)throw new Error("Stock insuficiente para "+p.name+". Disponible: "+p.stock+".");}
-    // La validación completa ocurre antes de modificar existencias.
-    for(const line of lines)this.product(line.productId).stock-=line.quantity;
+    // Consolidar cantidades por producto evita que líneas repetidas superen el stock.
+    const quantities=new Map();
+    for(const line of lines){
+      quantities.set(line.productId,(quantities.get(line.productId)||0)+line.quantity);
+    }
+    // Validar todas las cantidades consolidadas antes de modificar existencias.
+    for(const [productId,quantity] of quantities){
+      const p=this.product(productId);
+      if(p.stock<quantity)throw new Error("Stock insuficiente para "+p.name+". Disponible: "+p.stock+".");
+    }
+    for(const [productId,quantity] of quantities)this.product(productId).stock-=quantity;
     const sale=new Sale({customerId,items:lines,total:lines.reduce((n,i)=>n+i.subtotal,0),orderId});
     this.state.sales.unshift(sale);
     if(orderId){const order=this.state.orders.find(o=>o.id===orderId);if(order)order.status="Vendido";}
