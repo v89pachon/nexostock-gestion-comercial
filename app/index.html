@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="NexoStock: gestión académica de pedidos, ventas e inventario.">
+  <title>NexoStock | Gestión comercial</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" data-view="dashboard"><span class="brand-mark">N</span><span>NexoStock<small>GESTIÓN COMERCIAL</small></span></a>
+    <div class="top-actions"><span class="demo-tag">Modo demostración</span><button id="reset-demo" class="button button-light">Restablecer demo</button></div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar">
+      <p class="nav-caption">MENÚ PRINCIPAL</p>
+      <nav id="navigation">
+        <button class="nav-item active" data-view="dashboard">▦ <span>Panel principal</span></button>
+        <button class="nav-item" data-view="products">▤ <span>Productos</span></button>
+        <button class="nav-item" data-view="customers">♙ <span>Clientes</span></button>
+        <button class="nav-item" data-view="orders">▧ <span>Pedidos</span></button>
+        <button class="nav-item" data-view="sales">＄ <span>Ventas</span></button>
+        <button class="nav-item" data-view="inventory">▥ <span>Inventario</span></button>
+        <button class="nav-item" data-view="reports">▣ <span>Reportes</span></button>
+      </nav>
+      <div class="sidebar-note"><strong>NexoStock</strong><p>Prototipo académico. No usar con información real.</p></div>
+    </aside>
+    <main class="content">
+      <div id="notice" class="notice" role="status" aria-live="polite"></div>
+      <section id="view"></section>
+    </main>
+  </div>
+  <dialog id="editor"><form id="editor-form" method="dialog"><div class="dialog-head"><h2 id="editor-title">Registro</h2><button class="icon-button" value="cancel" aria-label="Cerrar">×</button></div><div id="editor-fields" class="form-grid"></div><div class="dialog-actions"><button class="button button-light" value="cancel">Cancelar</button><button class="button button-primary" id="save-record" value="default">Guardar</button></div></form></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
