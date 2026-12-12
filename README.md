@@ -1,69 +1,41 @@
-### NexoStock_Proyecto
+# NexoStock — Gestión comercial
 
+Repositorio académico con dos líneas de implementación documentadas:
 
-# NexoStock — Gestión de pedidos, ventas e inventario
+1. **Versión web anterior (HTML5, CSS3 y JavaScript ES6+)**: aplicación estática ejecutable desde `app/index.html`, con persistencia local en el navegador.
+2. **Versión de interfaz exportada desde Figma Make**: fuente Next.js 16, React 19, TypeScript 6 y Payload CMS 4 beta. Su documentación técnica está en [Manual_Tecnico_NexoStock_Figma_2026.md](documentos/Manual_Tecnico_NexoStock_Figma_2026.md).
 
-**Nombre de la aplicación:** NexoStock  
-**Tipo:** prototipo web académico, ejecutable en navegador.  
-**Idioma:** español.  
-**Tecnologías:** HTML5, CSS3 y JavaScript (sin dependencias de servidor).
+## Versión web anterior
+Incluye panel principal, productos, clientes, pedidos, ventas, inventario, alertas y exportación de reportes. Las pruebas P01–P13 y P14 documentadas en `evidencias/` corresponden a esta versión; no deben atribuirse a la exportación de Figma Make.
 
-## Funcionalidades
-- Panel principal con indicadores y alertas de inventario mínimo.
-- CRUD básico de productos, búsqueda, desactivación y ajuste de existencias.
-- Registro y edición de clientes.
-- Creación, confirmación y cancelación de pedidos.
-- Registro de ventas con validación de stock y descuento automático de inventario.
-- Conversión de pedido a venta, con validación de disponibilidad.
-- Reportes de ventas e inventario exportables a CSV.
-- Exportación de copia de respaldo JSON.
-- Usuarios/roles de demostración.
-- Datos de ejemplo para probar la aplicación.
+## Versión Figma Make
+El archivo `Prototipo Funcional con Inicio de Sesión.make` fue aportado para esta actualización. Se recuperó una aplicación con esta estructura tecnológica:
 
-## Implementación orientada a objetos — Actividad 3
+- Next.js 16 / React 19 / TypeScript 6.
+- Payload CMS 4 beta para colecciones y autenticación.
+- `src/app/(frontend)/NexoStockApp.tsx`: interfaz y módulos comerciales.
+- `src/app/(frontend)/auth-actions.ts`: registro, inicio y cierre de sesión.
+- `src/lib/app-auth.ts`: sesión mediante cookie HTTP-only.
+- `src/collections/Users.ts`: colección de usuarios.
 
-La aplicación implementa clases ES6+ en `app/app.js`: `Product`, `Customer`, `Order`, `Sale`, `StorageService`, `NexoStock` y `NexoStockUI`. La lógica valida SKU, precios y existencias; administra pedidos y ventas; evita ventas con stock insuficiente; genera alertas y exporta CSV/JSON.
+**Importante:** los datos de productos, clientes, pedidos, ventas, gastos, meta y configuración se guardan en `localStorage`; no se sincronizan centralmente entre dispositivos. La sesión de autenticación sí se gestiona en el servidor mediante Payload. La exportación fue inspeccionada estáticamente; no se declara compilación o prueba funcional aprobada para esa versión.
 
-El manual técnico editable de la implementación está en `documentos/Manual_Tecnico_NexoStock_Actividad_3.md`. Debe exportarse a PDF para la entrega académica en ese formato.
+El paquete de fuente recuperada y el manual Word se entregan como archivos descargables en esta conversación. Para incorporarlos como código navegable en GitHub, extrae el ZIP y sube su carpeta `nexostock_figma_export` al repositorio (por ejemplo, dentro de `figma-app/`), conservando los archivos de la versión anterior.
 
-## Cómo ejecutar
-1. Descarga o clona el repositorio.
-2. Abre la carpeta `app`.
-3. Abre `index.html` en un navegador actualizado (Chrome, Edge o Firefox).
-4. La aplicación carga datos de demostración. Usa **Restablecer demo** para volver al estado inicial.
+## Ejecutar la versión anterior
+1. Clona o descarga este repositorio.
+2. Abre `app/index.html` con Live Server.
+3. Prueba los módulos con datos ficticios.
 
-No necesita instalación de paquetes ni conexión a un servidor. La fuente tipográfica remota puede requerir Internet; si no está disponible, se usan fuentes de respaldo.
+## Ejecutar la exportación Figma Make
+Requisitos declarados por `package.json`: Node.js >= 24.22.1 y pnpm 9, 10 u 11.
 
-## Datos y limitaciones importantes
-- Los datos se guardan en `localStorage` del navegador en el equipo donde se abre la aplicación. No se sincronizan entre dispositivos ni usuarios.
-- Los perfiles de usuario son una simulación de interfaz, no un sistema de autenticación. No hay contraseñas ni control de acceso de seguridad real.
-- No es apta para almacenar datos personales reales ni para operación comercial de producción.
-- Antes de usarla en un negocio real, se requiere backend, base de datos, autenticación segura, autorización del lado servidor, copias de seguridad, pruebas de seguridad y revisión de protección de datos.
-- La aplicación no integra facturación electrónica, pagos, contabilidad ni servicios externos.
-
-## Reglas funcionales de la demo
-1. Un pedido nuevo queda en estado `Pendiente` y no descuenta inventario.
-2. Confirmar un pedido cambia su estado a `Confirmado`, pero no reserva existencias en esta versión.
-3. Registrar una venta valida el stock disponible y descuenta las cantidades vendidas.
-4. Convertir un pedido a venta vuelve a validar las existencias; si no alcanza el stock, no se registra la venta.
-5. Un pedido pendiente o confirmado puede cancelarse; como el pedido no reserva inventario, la cancelación no requiere devolver unidades.
-6. Los SKU deben ser únicos y no se permiten cantidades o existencias negativas.
-
-## Estructura
-```text
-NexoStock_Proyecto/
-├── app/
-│   ├── index.html
-│   ├── styles.css
-│   └── app.js
-├── documentos/
-│   ├── Proyecto_NexoStock.docx
-│   └── Proyecto_NexoStock.pdf
-├── evidencias/
-│   └── plan_pruebas.md
-├── README.md
-├── .gitignore
-└── LICENSE
+```bash
+pnpm install
+pnpm dev
 ```
 
+Abre `http://localhost:3000`. Fuera del entorno Figma Make puede ser necesario configurar servicios y variables de Payload. No se incluyen credenciales ni secretos.
 
+## Seguridad y alcance
+Ninguna de las versiones debe considerarse lista para producción sin pruebas completas, revisión de privacidad, controles de acceso, copias de seguridad y configuración de infraestructura. No introducir credenciales ni datos reales en las demostraciones.
